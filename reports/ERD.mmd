@@ -1,0 +1,15 @@
+erDiagram
+    PROPERTY_LISTING {
+        int Price "INR asking price"
+        int Area "square feet"
+        string Location
+        int Bedrooms
+        int New_Resale_Code
+        int Amenity_Count "derived from 13 binary columns"
+    }
+    PROPERTY_LISTING ||--o{ LOCATION_SUMMARY : "grouped by Location"
+    LOCATION_SUMMARY {
+        string Location
+        int Listing_Count
+        float Median_Price
+    }

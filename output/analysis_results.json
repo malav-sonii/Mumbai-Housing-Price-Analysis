@@ -1,0 +1,340 @@
+{
+  "project": "Project 15: Salary and Housing Price Analysis",
+  "dataset": {
+    "rows": 6347,
+    "locations": 413,
+    "currency": "INR",
+    "area_unit": "square feet",
+    "date_column_present": false
+  },
+  "data_quality": {
+    "source_file": "data/Mumbai1.csv",
+    "raw_rows": 6347,
+    "raw_columns": 19,
+    "removed_exported_index_columns": 1,
+    "missing_values_after_index_removal_before_cleaning": 0,
+    "rows_with_nonpositive_price_or_area_removed": 0,
+    "exact_duplicate_rows_removed": 0,
+    "clean_rows": 6347,
+    "clean_columns_including_derived_amenity_count": 19,
+    "unique_locations": 413,
+    "new_resale_codes": {
+      "0": 4178,
+      "1": 2169
+    },
+    "amenity_values_verified": {
+      "Gymnasium": [
+        0,
+        1
+      ],
+      "Lift Available": [
+        0,
+        1
+      ],
+      "Car Parking": [
+        0,
+        1
+      ],
+      "Maintenance Staff": [
+        0,
+        1
+      ],
+      "24x7 Security": [
+        0,
+        1
+      ],
+      "Children's Play Area": [
+        0,
+        1
+      ],
+      "Clubhouse": [
+        0,
+        1
+      ],
+      "Intercom": [
+        0,
+        1
+      ],
+      "Landscaped Gardens": [
+        0,
+        1
+      ],
+      "Indoor Games": [
+        0,
+        1
+      ],
+      "Gas Connection": [
+        0,
+        1
+      ],
+      "Jogging Track": [
+        0,
+        1
+      ],
+      "Swimming Pool": [
+        0,
+        1
+      ]
+    },
+    "notes": [
+      "The unnamed first column is an exported row index and is excluded.",
+      "No listing-date column exists; recency cannot be assessed.",
+      "Prices are asking/listing values in the supplied file, not verified sale prices.",
+      "New/Resale codes remain numeric because the source does not document their labels."
+    ]
+  },
+  "descriptive_statistics": {
+    "price_inr": {
+      "count": 6347,
+      "mean": 15154013.68725382,
+      "median": 9500000.0,
+      "mode": 8500000.0,
+      "mode_count": 116,
+      "q1": 5300000.0,
+      "q3": 17500000.0,
+      "iqr": 12200000.0,
+      "std_sample": 20159426.340031344,
+      "skewness": 6.823590994567408,
+      "minimum": 2000000.0,
+      "maximum": 420000000.0
+    },
+    "area_sqft": {
+      "count": 6347,
+      "mean": 1004.3270836615724,
+      "median": 905.0,
+      "mode": 650.0,
+      "mode_count": 263,
+      "q1": 650.0,
+      "q3": 1182.0,
+      "iqr": 532.0,
+      "std_sample": 556.3757030456485,
+      "skewness": 3.244945528057671,
+      "minimum": 200.0,
+      "maximum": 8511.0
+    },
+    "bedrooms": {
+      "count": 6347,
+      "mean": 1.9100362375925635,
+      "median": 2.0,
+      "mode": 2.0,
+      "mode_count": 2601,
+      "q1": 1.0,
+      "q3": 2.0,
+      "iqr": 1.0,
+      "std_sample": 0.8633036586316728,
+      "skewness": 0.844257407382487,
+      "minimum": 1.0,
+      "maximum": 7.0
+    },
+    "log_price": {
+      "count": 6347,
+      "mean": 16.117549278395227,
+      "median": 16.06680235657077,
+      "mode": 15.955576721460545,
+      "mode_count": 116,
+      "q1": 15.483217378522351,
+      "q3": 16.67771143889374,
+      "iqr": 1.1944940603713903,
+      "std_sample": 0.8607706348465549,
+      "skewness": 0.4097938316243601,
+      "minimum": 14.508657738524219,
+      "maximum": 19.855765269241687
+    },
+    "pearson_area_price": {
+      "r": 0.722335804050313,
+      "p_value": 0.0
+    },
+    "price_bootstrap_ci": {
+      "replicates": 1500,
+      "confidence_level": 0.95,
+      "mean_ci_percentile": [
+        14660771.041980464,
+        15674547.95637309
+      ],
+      "median_ci_percentile": [
+        9200000.0,
+        9599000.0
+      ],
+      "method": "Percentile bootstrap; 1,500 row-resamples with replacement; seed 20261127"
+    }
+  },
+  "regression": {
+    "simple": {
+      "formula": "Price ~ Area",
+      "n": 6347,
+      "intercept": -11131975.811813712,
+      "area_slope_per_sqft": 26172.7378726402,
+      "area_slope_95ci": [
+        23439.235545209922,
+        28906.240200070475
+      ],
+      "r_squared": 0.521769013813013,
+      "adjusted_r_squared": 0.5216936424991931
+    },
+    "multiple": {
+      "formula": "Price ~ Area + Bedrooms + Amenity_Count + New/Resale + indicators for top 10 locations (Other reference)",
+      "n": 6347,
+      "r_squared": 0.5640191383462492,
+      "adjusted_r_squared": 0.5630551882415188,
+      "rmse": 13309988.094356576,
+      "mae": 7322706.67935151,
+      "residual_mean": 1.761750647528483e-08,
+      "residual_std": 13311036.744198216,
+      "breusch_pagan_lm": 744.4652888969332,
+      "breusch_pagan_p_value": 8.241549394708855e-150,
+      "coefficients": {
+        "const": {
+          "estimate": -8292959.137828472,
+          "robust_95ci": [
+            -9562902.013172977,
+            -7023016.262483967
+          ]
+        },
+        "Area": {
+          "estimate": 26034.655380764118,
+          "robust_95ci": [
+            20356.352293492393,
+            31712.958468035842
+          ]
+        },
+        "No. of Bedrooms": {
+          "estimate": -161712.05601681222,
+          "robust_95ci": [
+            -2507568.0995753803,
+            2184143.987541756
+          ]
+        },
+        "Amenity_Count": {
+          "estimate": -128966.1639050525,
+          "robust_95ci": [
+            -248593.44280124514,
+            -9338.885008859841
+          ]
+        },
+        "New/Resale": {
+          "estimate": -194702.32570191796,
+          "robust_95ci": [
+            -986257.1210100427,
+            596852.4696062068
+          ]
+        },
+        "Location_Andheri West": {
+          "estimate": 13228196.256251197,
+          "robust_95ci": [
+            10477115.07788236,
+            15979277.434620034
+          ]
+        },
+        "Location_Borivali West": {
+          "estimate": 2334525.2083620764,
+          "robust_95ci": [
+            1448088.4620287772,
+            3220961.9546953756
+          ]
+        },
+        "Location_Kalyan West": {
+          "estimate": -5699291.401146391,
+          "robust_95ci": [
+            -6550282.7451022025,
+            -4848300.05719058
+          ]
+        },
+        "Location_Kandivali East": {
+          "estimate": -76433.94920957816,
+          "robust_95ci": [
+            -1493465.0740750607,
+            1340597.1756559045
+          ]
+        },
+        "Location_Kharghar": {
+          "estimate": -9665327.056810632,
+          "robust_95ci": [
+            -10726309.422435753,
+            -8604344.691185512
+          ]
+        },
+        "Location_Malad West": {
+          "estimate": 375869.4091561913,
+          "robust_95ci": [
+            -522652.3453125047,
+            1274391.1636248874
+          ]
+        },
+        "Location_Mira Road East": {
+          "estimate": -4161205.6374368104,
+          "robust_95ci": [
+            -5186523.426778763,
+            -3135887.848094858
+          ]
+        },
+        "Location_Nala Sopara": {
+          "estimate": -4547436.162284078,
+          "robust_95ci": [
+            -5146312.385228337,
+            -3948559.9393398194
+          ]
+        },
+        "Location_Thane West": {
+          "estimate": -2574669.3852802576,
+          "robust_95ci": [
+            -3702276.4050224884,
+            -1447062.3655380267
+          ]
+        },
+        "Location_Ulwe": {
+          "estimate": -8794142.573086366,
+          "robust_95ci": [
+            -9882053.86867963,
+            -7706231.2774931025
+          ]
+        }
+      },
+      "reference_location_group": "Other (all locations outside top 10 by row count)",
+      "interpretation_note": "Each slope is an adjusted association holding the model's other predictors fixed; not a causal effect."
+    }
+  },
+  "outlier_experiment": {
+    "synthetic_point": {
+      "Area": 200.0,
+      "Price": 4200000000.0,
+      "label": "Synthetic teaching point; excluded from source and clean data"
+    },
+    "comparison": {
+      "mean": [
+        15154013.68725382,
+        15813252.18541273
+      ],
+      "median": [
+        9500000.0,
+        9500000.0
+      ],
+      "sample_standard_deviation": [
+        20159426.340031344,
+        56259666.03849127
+      ],
+      "pearson_r_area_price": [
+        0.722335804050313,
+        0.24183190514784125
+      ]
+    },
+    "note": "One synthetic observation is appended only in this calculation; it is never written into cleaned_mumbai.csv."
+  },
+  "median_algorithms": {
+    "n": 6347,
+    "pandas_median": 9500000.0,
+    "sorting_median": 9500000.0,
+    "two_heap_final_running_median": 9500000.0,
+    "sorting_time_seconds_observed": 0.0012906000010843854,
+    "two_heap_time_seconds_observed": 0.00738669999918784,
+    "complexities": {
+      "sorting_median": "O(n log n) time; O(n) storage",
+      "two_heap_running_median": "O(log n) insertion; O(1) median lookup; O(n) storage"
+    }
+  },
+  "interpretation": [
+    "Median is more representative than mean for the strongly right-skewed listing-price distribution.",
+    "Log transformation substantially reduces the price skewness.",
+    "Area has a positive, moderately strong linear association with listing price in this sample.",
+    "Regression coefficients are descriptive associations and do not establish causation."
+  ]
+}

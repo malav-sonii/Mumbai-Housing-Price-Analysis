@@ -1,0 +1,76 @@
+{
+  "source_file": "data/Mumbai1.csv",
+  "raw_rows": 6347,
+  "raw_columns": 19,
+  "removed_exported_index_columns": 1,
+  "missing_values_after_index_removal_before_cleaning": 0,
+  "rows_with_nonpositive_price_or_area_removed": 0,
+  "exact_duplicate_rows_removed": 0,
+  "clean_rows": 6347,
+  "clean_columns_including_derived_amenity_count": 19,
+  "unique_locations": 413,
+  "new_resale_codes": {
+    "0": 4178,
+    "1": 2169
+  },
+  "amenity_values_verified": {
+    "Gymnasium": [
+      0,
+      1
+    ],
+    "Lift Available": [
+      0,
+      1
+    ],
+    "Car Parking": [
+      0,
+      1
+    ],
+    "Maintenance Staff": [
+      0,
+      1
+    ],
+    "24x7 Security": [
+      0,
+      1
+    ],
+    "Children's Play Area": [
+      0,
+      1
+    ],
+    "Clubhouse": [
+      0,
+      1
+    ],
+    "Intercom": [
+      0,
+      1
+    ],
+    "Landscaped Gardens": [
+      0,
+      1
+    ],
+    "Indoor Games": [
+      0,
+      1
+    ],
+    "Gas Connection": [
+      0,
+      1
+    ],
+    "Jogging Track": [
+      0,
+      1
+    ],
+    "Swimming Pool": [
+      0,
+      1
+    ]
+  },
+  "notes": [
+    "The unnamed first column is an exported row index and is excluded.",
+    "No listing-date column exists; recency cannot be assessed.",
+    "Prices are asking/listing values in the supplied file, not verified sale prices.",
+    "New/Resale codes remain numeric because the source does not document their labels."
+  ]
+}
